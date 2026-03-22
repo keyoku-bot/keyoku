@@ -78,6 +78,9 @@ describe('keyokuMemory entrypoint', () => {
     expect(api.logger.debug).toHaveBeenCalledWith(
       expect.stringContaining('disabled OpenClaw heartbeat runner'),
     );
+    expect(api.logger.info).not.toHaveBeenCalledWith(
+      expect.stringContaining('disabled OpenClaw heartbeat runner'),
+    );
   });
 
   it('does not disable OpenClaw heartbeat runner when heartbeat is false', () => {
